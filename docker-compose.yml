@@ -1,0 +1,29 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: medical-rag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ~/.ollama:/root/.ollama
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: medical-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PUBMED_EMAIL=${PUBMED_EMAIL}
+      - CHROMA_PATH=/app/chroma_db
+      - OLLAMA_MODEL=mistral
+      - OLLAMA_HOST=http://ollama:11434
+      - TOP_K_RESULTS=5
+    volumes:
+      - chroma_data:/app/chroma_db
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

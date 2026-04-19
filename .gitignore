@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.vscode/
+.DS_Store
+chroma_db/
+*.egg-info/
+.pytest_cache/
+node_modules/

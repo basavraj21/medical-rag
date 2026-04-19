@@ -1,0 +1,8 @@
+requests
+lxml
+sentence-transformers
+chromadb
+fastapi
+uvicorn
+ollama
+python-dotenv
